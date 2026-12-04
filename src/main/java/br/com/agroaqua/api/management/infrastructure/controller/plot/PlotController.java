@@ -54,7 +54,7 @@ public class PlotController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
-   @GetMapping("crop/{cropId}")
+   @GetMapping("/crop/{cropId}")
    public ResponseEntity<Slice<PlotGetResponse>> findPlotByCropId(@PathVariable Long cropId, Pageable pageable) {
         Slice<PlotGetResponse> response = findPlotUseCase.findByCropId(cropId, pageable);
         return ResponseEntity.status(HttpStatus.OK).body(response);
