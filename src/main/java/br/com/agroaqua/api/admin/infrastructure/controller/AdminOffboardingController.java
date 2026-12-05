@@ -10,11 +10,11 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/admin/offboarding")
-public class AdminOffBoardingController {
+public class AdminOffboardingController {
 
     private final ProcessingAnonymizationUseCase processingAnonymizationUseCase;
 
-    public AdminOffBoardingController(ProcessingAnonymizationUseCase processingAnonymizationUseCase) {
+    public AdminOffboardingController(ProcessingAnonymizationUseCase processingAnonymizationUseCase) {
         this.processingAnonymizationUseCase = processingAnonymizationUseCase;
     }
 
