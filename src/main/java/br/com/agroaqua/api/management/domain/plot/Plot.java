@@ -15,7 +15,7 @@ public class Plot {
     private BigDecimal length;
 
     public Plot(String code, Long cropId, BigDecimal length, BigDecimal width, BigDecimal usedArea) {
-        validadeInput(length, width, usedArea, code);
+        validateInput(length, width, usedArea, code);
         this.code = code;
         this.cropId = cropId;
         this.length = length;
@@ -114,7 +114,7 @@ public class Plot {
         this.availableArea = newTotalArea.subtract(newUsedArea);
     }
 
-    private void validadeInput(BigDecimal length, BigDecimal width, BigDecimal usedArea, String code){
+    private void validateInput(BigDecimal length, BigDecimal width, BigDecimal usedArea, String code){
         if(length == null) {
             throw new DomainValidationException("Length cannot be null");
         } else if (length.compareTo(BigDecimal.ZERO) <= 0) {
