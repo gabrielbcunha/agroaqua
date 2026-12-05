@@ -20,6 +20,6 @@ public class RegisterNewCropUseCase {
     public CropCreateResponse execute(CropCreateRequest request) {
         Crop newCrop = new Crop(request.name(), request.description(), request.normalHumidity(), request.standardTimeToGrowInDays());
         Crop savedCrop = cropRepository.save(newCrop);
-        return new CropCreateResponse(savedCrop.getId(), savedCrop.getName(), savedCrop.getDescription(), savedCrop.getNormalHumidity(), savedCrop.getStandardTimeToGrowInDays());
+        return CropCreateResponse.fromDomain(savedCrop);
     }
 }

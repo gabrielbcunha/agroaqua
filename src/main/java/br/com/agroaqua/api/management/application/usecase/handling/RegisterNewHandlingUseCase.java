@@ -46,14 +46,6 @@ public class RegisterNewHandlingUseCase {
         }
 
         Handling savedHandling = handlingRepository.save(newHandling);
-        return new HandlingCreateResponse(
-                savedHandling.getId(),
-                savedHandling.getEmployeeId(),
-                savedHandling.getPlotId(),
-                savedHandling.getCategory(),
-                savedHandling.getDescription(),
-                savedHandling.getStartDateTime(),
-                savedHandling.getEndDateTime()
-        );
+        return HandlingCreateResponse.fromDomain(savedHandling);
     }
 }
